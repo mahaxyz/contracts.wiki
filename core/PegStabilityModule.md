@@ -52,10 +52,28 @@ uint256 rate
 
 Returns the current rate of ZAI/Collateral
 
+### mintFeeBps
+
+```solidity
+uint256 mintFeeBps
+```
+
+### redeemFeeBps
+
+```solidity
+uint256 redeemFeeBps
+```
+
+### MAX_FEE_BPS
+
+```solidity
+uint256 MAX_FEE_BPS
+```
+
 ### constructor
 
 ```solidity
-constructor(address _zai, address _collateral, address _governance, uint256 _newRate, uint256 _supplyCap, uint256 _debtCap) public
+constructor(address _zai, address _collateral, address _governance, uint256 _newRate, uint256 _supplyCap, uint256 _debtCap, uint256 _mintFeeBps, uint256 _redeemFeeBps) public
 ```
 
 ### mint
@@ -125,6 +143,12 @@ _Only callable by the admin_
 | ---- | ---- | ----------- |
 | _newRate | uint256 | The new rate of ZAI/Collateral |
 
+### updateFees
+
+```solidity
+function updateFees(uint256 _mintFeeBps, uint256 _redeemFeeBps) external
+```
+
 ### toCollateralAmount
 
 ```solidity
@@ -145,6 +169,18 @@ Converts ZAI amount to collateral
 | ---- | ---- | ----------- |
 | [0] | uint256 |  |
 
+### toCollateralAmountWithFee
+
+```solidity
+function toCollateralAmountWithFee(uint256 _amount, uint256 _fee) public view returns (uint256)
+```
+
+### feesCollected
+
+```solidity
+function feesCollected() public view returns (uint256)
+```
+
 ### _updateCaps
 
 ```solidity
@@ -155,5 +191,11 @@ function _updateCaps(uint256 _supplyCap, uint256 _debtCap) internal
 
 ```solidity
 function _updateRate(uint256 _rate) internal
+```
+
+### _updateFees
+
+```solidity
+function _updateFees(uint256 _mintFeeBps, uint256 _redeemFeeBps) internal
 ```
 
