@@ -110,6 +110,12 @@ _This contract calculates how much collateral should be given_
 | dest | address |  |
 | shares | uint256 | The amount of zai to redeem |
 
+### sweepFees
+
+```solidity
+function sweepFees(address _to) external
+```
+
 ### updateCaps
 
 ```solidity
@@ -173,6 +179,12 @@ Converts ZAI amount to collateral
 
 ```solidity
 function toCollateralAmountWithFee(uint256 _amount, uint256 _fee) public view returns (uint256)
+```
+
+### toCollateralAmountWithFeeInverse
+
+```solidity
+function toCollateralAmountWithFeeInverse(uint256 _amount, uint256 _fee) public view returns (uint256)
 ```
 
 ### feesCollected
