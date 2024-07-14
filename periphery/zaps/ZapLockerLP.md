@@ -2,7 +2,8 @@
 
 ## ZapLockerLP
 
-_This contract allows users to perform a Zap operation by swapping ETH for Zero tokens, adding liquidity to Nile LP, and locking LP tokens._
+_This contract allows users to perform a Zap operation by swapping ETH for Zero tokens, adding liquidity to Nile LP, and locking LP
+tokens._
 
 ### odos
 
