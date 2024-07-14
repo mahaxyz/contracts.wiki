@@ -84,11 +84,27 @@ uint256 MAX_FEE_BPS
 
 The maximum fee that can be charged
 
-### constructor
+### initialize
 
 ```solidity
-constructor(address _zai, address _collateral, address _governance, uint256 _newRate, uint256 _supplyCap, uint256 _debtCap, uint256 _mintFeeBps, uint256 _redeemFeeBps, address _feeDestination) public
+function initialize(address _zai, address _collateral, address _governance, uint256 _newRate, uint256 _supplyCap, uint256 _debtCap, uint256 _mintFeeBps, uint256 _redeemFeeBps, address _feeDestination) external
 ```
+
+Initializes the contract
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _zai | address | The ZAI stablecoin |
+| _collateral | address | The collateral token |
+| _governance | address | Governance address |
+| _newRate | uint256 | The new rate of ZAI/Collateral |
+| _supplyCap | uint256 | The supply cap |
+| _debtCap | uint256 | The debt cap |
+| _mintFeeBps | uint256 | The mint fee in BPS |
+| _redeemFeeBps | uint256 | The redeem fee in BPS |
+| _feeDestination | address | The address where fees are sent |
 
 ### mint
 

@@ -4,12 +4,6 @@
 
 A direct deposit module that manages a morpho vault
 
-### exited
-
-```solidity
-uint256 exited
-```
-
 ### vault
 
 ```solidity
