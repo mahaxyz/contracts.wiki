@@ -2,7 +2,8 @@
 
 ## ZapLockerLP
 
-_This contract allows users to perform a Zap operation by swapping ETH for Zero tokens, adding liquidity to Nile LP, and locking LP
+_This contract allows users to perform a Zap operation by swapping ETH for Zero tokens, adding liquidity to Nile
+LP, and locking LP
 tokens._
 
 ### odos
@@ -76,7 +77,8 @@ _Initializes the contract with required parameters._
 function zapAndStake(uint256 duration, uint256 zeroAmount, uint256 wethAmount, bytes odosSwapData) external payable
 ```
 
-_Executes the Zap operation by swapping ETH for Zero tokens, adding liquidity to Nile LP, and locking LP tokens._
+_Executes the Zap operation by swapping ETH for Zero tokens, adding liquidity to Nile LP, and locking LP
+tokens._
 
 #### Parameters
 

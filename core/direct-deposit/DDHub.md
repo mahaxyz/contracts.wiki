@@ -12,11 +12,15 @@ _Has permissions to mint/burn ZAI_
 contract IZaiStablecoin zai
 ```
 
+The ZAI stablecoin contract
+
 ### RISK_ROLE
 
 ```solidity
 bytes32 RISK_ROLE
 ```
+
+The risk manager role
 
 ### EXECUTOR_ROLE
 
@@ -24,17 +28,28 @@ bytes32 RISK_ROLE
 bytes32 EXECUTOR_ROLE
 ```
 
+The executor role
+
 ### feeCollector
 
 ```solidity
 address feeCollector
 ```
 
+The fee collector address
+
 ### globalDebtCeiling
 
 ```solidity
 uint256 globalDebtCeiling
 ```
+
+The total debt ceiling for all pools
+
+#### Return Values
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
 
 ### _poolInfos
 
@@ -48,11 +63,50 @@ mapping(contract IDDPool => struct IDDHub.PoolInfo) _poolInfos
 function initialize(address _feeCollector, uint256 _globalDebtCeiling, address _zai, address _governance) external
 ```
 
+Initializes the contract
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _feeCollector | address | The address to send fees to |
+| _globalDebtCeiling | uint256 | The global debt ceiling |
+| _zai | address | The ZAI stablecoin contract |
+| _governance | address | The governance contract for ownership |
+
 ### poolInfos
 
 ```solidity
 function poolInfos(contract IDDPool pool) external view returns (struct IDDHub.PoolInfo info)
 ```
+
+The pool info for a given pool
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| pool | contract IDDPool | The pool to get the info for |
+
+#### Return Values
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| info | struct IDDHub.PoolInfo | The pool info |
+
+### isPool
+
+```solidity
+function isPool(address pool) external view returns (bool what)
+```
+
+Checks if a pool is registered
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| pool | address | The pool to check |
 
 ### exec
 
@@ -60,11 +114,31 @@ function poolInfos(contract IDDPool pool) external view returns (struct IDDHub.P
 function exec(contract IDDPool pool) external
 ```
 
+Executes the actions for a pool
+
+_This is a permission-less function_
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| pool | contract IDDPool | The pool to execute actions for |
+
 ### registerPool
 
 ```solidity
 function registerPool(contract IDDPool pool, contract IDDPlan plan, uint256 debtCeiling) external
 ```
+
+Registers a pool
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| pool | contract IDDPool | The pool to register |
+| plan | contract IDDPlan | The plan to use for the pool |
+| debtCeiling | uint256 | The debt ceiling for the pool |
 
 ### reduceDebtCeiling
 
@@ -153,6 +227,21 @@ _Callable by governance only_
 ```solidity
 function evaluatePoolAction(contract IDDPool pool) public view returns (uint256 toSupply, uint256 toWithdraw)
 ```
+
+Evaluates the actions to take for a pool
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| pool | contract IDDPool | The pool to evaluate |
+
+#### Return Values
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| toSupply | uint256 | The amount of ZAI to supply |
+| toWithdraw | uint256 | The amount of ZAI to withdraw |
 
 ### _wipe
 
