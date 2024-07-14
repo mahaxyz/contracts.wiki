@@ -58,11 +58,23 @@ Returns the current rate of ZAI/Collateral
 uint256 mintFeeBps
 ```
 
+The mint fee in BPS
+
 ### redeemFeeBps
 
 ```solidity
 uint256 redeemFeeBps
 ```
+
+The redeem fee in BPS
+
+### feeDestination
+
+```solidity
+address feeDestination
+```
+
+The address where fees are sent
 
 ### MAX_FEE_BPS
 
@@ -70,10 +82,12 @@ uint256 redeemFeeBps
 uint256 MAX_FEE_BPS
 ```
 
+The maximum fee that can be charged
+
 ### constructor
 
 ```solidity
-constructor(address _zai, address _collateral, address _governance, uint256 _newRate, uint256 _supplyCap, uint256 _debtCap, uint256 _mintFeeBps, uint256 _redeemFeeBps) public
+constructor(address _zai, address _collateral, address _governance, uint256 _newRate, uint256 _supplyCap, uint256 _debtCap, uint256 _mintFeeBps, uint256 _redeemFeeBps, address _feeDestination) public
 ```
 
 ### mint
@@ -113,7 +127,7 @@ _This contract calculates how much collateral should be given_
 ### sweepFees
 
 ```solidity
-function sweepFees(address _to) external
+function sweepFees() external
 ```
 
 ### updateCaps
@@ -155,6 +169,31 @@ _Only callable by the admin_
 function updateFees(uint256 _mintFeeBps, uint256 _redeemFeeBps) external
 ```
 
+Updates the mint and redeem fees
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _mintFeeBps | uint256 | The new mint fee in BPS |
+| _redeemFeeBps | uint256 | The new redeem fee in BPS |
+
+### updateFeeDestination
+
+```solidity
+function updateFeeDestination(address _feeDestination) external
+```
+
+Updates the fee destination
+
+_Only callable by the admin_
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _feeDestination | address | The new fee destination |
+
 ### toCollateralAmount
 
 ```solidity
@@ -181,17 +220,47 @@ Converts ZAI amount to collateral
 function toCollateralAmountWithFee(uint256 _amount, uint256 _fee) public view returns (uint256)
 ```
 
+Converts ZAI amount to collateral with fee added
+
+_Fee is calculated as (amount * (MAX_FEE_BPS + fee)) / MAX_FEE_BPS_
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _amount | uint256 | The amount of ZAI |
+| _fee | uint256 | The fee to be charged in BPS |
+
 ### toCollateralAmountWithFeeInverse
 
 ```solidity
 function toCollateralAmountWithFeeInverse(uint256 _amount, uint256 _fee) public view returns (uint256)
 ```
 
+Converts ZAI amount to collateral with fee removed
+
+_Fee is calculated as (amount * (MAX_FEE_BPS - fee)) / MAX_FEE_BPS_
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _amount | uint256 | The amount of ZAI |
+| _fee | uint256 | The fee to be charged in BPS |
+
 ### feesCollected
 
 ```solidity
 function feesCollected() public view returns (uint256)
 ```
+
+How much fees has been collected by the protocol
+
+#### Return Values
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| [0] | uint256 |  |
 
 ### _updateCaps
 
@@ -205,9 +274,40 @@ function _updateCaps(uint256 _supplyCap, uint256 _debtCap) internal
 function _updateRate(uint256 _rate) internal
 ```
 
+Updates the rate of ZAI/Collateral
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _rate | uint256 | the new rate of ZAI/Collateral |
+
+### _updateFeeDestination
+
+```solidity
+function _updateFeeDestination(address _feeDestination) internal
+```
+
+Updates the fee destination
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _feeDestination | address | the new fee destination |
+
 ### _updateFees
 
 ```solidity
 function _updateFees(uint256 _mintFeeBps, uint256 _redeemFeeBps) internal
 ```
+
+Updates the mint and redeem fees
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _mintFeeBps | uint256 | the new mint fee in BPS |
+| _redeemFeeBps | uint256 | the new redeem fee in BPS |
 
