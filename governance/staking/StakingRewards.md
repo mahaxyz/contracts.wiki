@@ -125,6 +125,12 @@ Initializes the staking contract with a first set of parameters
 | _stakingToken | address | ERC20 token used for staking |
 | _rewardsDuration | uint256 | Duration of the staking contract |
 
+### receive
+
+```solidity
+receive() external payable
+```
+
 ### zeroCheck
 
 ```solidity
@@ -266,8 +272,6 @@ Triggers a payment of the reward earned to the msg.sender
 function getRewardETH() public
 ```
 
-Triggers a payment of the reward earned to the msg.sender
-
 ### exit
 
 ```solidity
@@ -353,7 +357,8 @@ function setNewRewardsDistribution(address _rewardsDistribution) external
 Changes the rewards distributor associated to this contract
 
 _This function was also added by Angle Core Team
-A compatibility check of the reward token is already performed in the current `RewardsDistributor` implementation
+A compatibility check of the reward token is already performed in the current `RewardsDistributor`
+implementation
 which has right to call this function_
 
 #### Parameters
