@@ -7,7 +7,7 @@ A direct deposit module that manages a morpho vault
 ### vault
 
 ```solidity
-contract IERC4626 vault
+contract IMetaMorpho vault
 ```
 
 ### initialize

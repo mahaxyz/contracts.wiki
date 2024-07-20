@@ -269,3 +269,9 @@ function _sweepFees(contract IDDPool pool) internal
 function _exec(contract IDDPool pool, struct IDDHub.PoolInfo info) internal
 ```
 
+### sweepFees
+
+```solidity
+function sweepFees(contract IDDPool pool) external
+```
+
