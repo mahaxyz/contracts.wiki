@@ -225,7 +225,7 @@ _Callable by governance only_
 ### evaluatePoolAction
 
 ```solidity
-function evaluatePoolAction(contract IDDPool pool) public view returns (uint256 toSupply, uint256 toWithdraw)
+function evaluatePoolAction(contract IDDPool pool) public view returns (uint256 toWithdraw, uint256 toSupply)
 ```
 
 Evaluates the actions to take for a pool
@@ -240,8 +240,8 @@ Evaluates the actions to take for a pool
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| toSupply | uint256 | The amount of ZAI to supply |
 | toWithdraw | uint256 | The amount of ZAI to withdraw |
+| toSupply | uint256 | The amount of ZAI to supply |
 
 ### _wipe
 
