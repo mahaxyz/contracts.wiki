@@ -222,6 +222,12 @@ _Callable by governance only_
 | ---- | ---- | ----------- |
 | pool | contract IDDPool | The pool to shutdown |
 
+### sweepFees
+
+```solidity
+function sweepFees(contract IDDPool pool) external
+```
+
 ### evaluatePoolAction
 
 ```solidity
@@ -242,36 +248,4 @@ Evaluates the actions to take for a pool
 | ---- | ---- | ----------- |
 | toWithdraw | uint256 | The amount of ZAI to withdraw |
 | toSupply | uint256 | The amount of ZAI to supply |
-
-### _wipe
-
-```solidity
-function _wipe(contract IDDPool pool) internal
-```
-
-Unwinds a pool. Withdraws all ZAI (or max withdrawable ZAI) and burns it to the ground.
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| pool | contract IDDPool | The pool to unwind for |
-
-### _sweepFees
-
-```solidity
-function _sweepFees(contract IDDPool pool) internal
-```
-
-### _exec
-
-```solidity
-function _exec(contract IDDPool pool, struct IDDHub.PoolInfo info) internal
-```
-
-### sweepFees
-
-```solidity
-function sweepFees(contract IDDPool pool) external
-```
 
