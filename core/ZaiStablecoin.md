@@ -2,9 +2,7 @@
 
 ## ZaiStablecoin
 
-Represents the ZAI stablecoin. It is minted either by governance or by troves.
-
-_This is a OFT compatible token._
+Represents the ZAI stablecoin.
 
 ### MANAGER_ROLE
 
@@ -17,17 +15,10 @@ Role for minting/burning ZAI
 ### constructor
 
 ```solidity
-constructor(address _layerZeroEndpoint, address _delegate) public
+constructor() public
 ```
 
-Initializes the stablecoin and sets the LZ endpoint
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| _layerZeroEndpoint | address | the layerzero endpoint |
-| _delegate | address | the layerzero delegate |
+Initializes the stablecoin
 
 ### grantManagerRole
 
