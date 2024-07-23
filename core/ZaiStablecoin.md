@@ -15,7 +15,7 @@ Role for minting/burning ZAI
 ### constructor
 
 ```solidity
-constructor() public
+constructor(address _owner) public
 ```
 
 Initializes the stablecoin
@@ -80,7 +80,7 @@ function mint(address _account, uint256 _amount) external
 
 Used to mint ZAI
 
-_This is only callable by verified minters approved by governance_
+_This is only callable by verified managers approved by governance_
 
 #### Parameters
 
@@ -97,7 +97,7 @@ function burn(address _account, uint256 _amount) external
 
 Used to burn ZAI
 
-_This is only callable by verified minters approved by governance_
+_This is only callable by verified managers approved by governance_
 
 #### Parameters
 
