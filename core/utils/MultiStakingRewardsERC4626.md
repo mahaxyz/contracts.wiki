@@ -5,7 +5,8 @@
 The `MultiStakingRewardsERC4626` contracts allows to stake an ERC20 token and receieve multiple other ERC20
 rewards
 
-_This contracts is designed to be used via a proxy and follows the ERC4626 standard._
+_This contracts is designed to be used via a proxy and follows the ERC4626 standard.
+This contracts needs at least two reward tokens to be used_
 
 ### DISTRIBUTOR_ROLE
 
