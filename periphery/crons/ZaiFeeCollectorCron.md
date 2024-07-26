@@ -1,6 +1,6 @@
 # Solidity API
 
-## FeeCollectorCron
+## ZaiFeeCollectorCron
 
 ### collector
 
@@ -26,16 +26,22 @@ address odos
 address[] tokens
 ```
 
+### safetyPoolZai
+
+```solidity
+contract IMultiStakingRewardsERC4626 safetyPoolZai
+```
+
 ### stakerMahaZai
 
 ```solidity
-contract IRewardDistributor stakerMahaZai
+contract IMultiStakingRewardsERC4626 stakerMahaZai
 ```
 
 ### stakerUsdcZai
 
 ```solidity
-contract IRewardDistributor stakerUsdcZai
+contract IMultiStakingRewardsERC4626 stakerUsdcZai
 ```
 
 ### weth
@@ -44,22 +50,40 @@ contract IRewardDistributor stakerUsdcZai
 contract IWETH weth
 ```
 
+### rewardToken
+
+```solidity
+contract IERC20 rewardToken
+```
+
+### treasury
+
+```solidity
+address treasury
+```
+
+### RevenueCollected
+
+```solidity
+event RevenueCollected(uint256 amount)
+```
+
 ### EthCollected
 
 ```solidity
 event EthCollected(uint256 amount)
 ```
 
-### EthDistributed
+### RevenueDistributed
 
 ```solidity
-event EthDistributed(address to, uint256 amount)
+event RevenueDistributed(address to, uint256 amount)
 ```
 
 ### init
 
 ```solidity
-function init(address _weth, address _odos, address[] _tokens, address _gelatoooooo, address _stakerMahaZai, address _stakerUsdcZai, address _owner) public
+function init(address _rewardToken, address _weth, address _odos, address[] _tokens, address _gelatoooooo, address _stakerMahaZai, address _stakerUsdcZai, address _safetyPoolZai, address _governance) public
 ```
 
 ### receive

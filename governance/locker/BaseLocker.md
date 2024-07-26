@@ -17,12 +17,6 @@ uint256 WEEK
 uint256 MAXTIME
 ```
 
-### MULTIPLIER
-
-```solidity
-uint256 MULTIPLIER
-```
-
 ### supply
 
 ```solidity
