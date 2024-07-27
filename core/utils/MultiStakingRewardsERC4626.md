@@ -2,10 +2,12 @@
 
 ## MultiStakingRewardsERC4626
 
-The `MultiStakingRewardsERC4626` contracts allows to stake an ERC20 token and receieve multiple other ERC20
-rewards
+The `MultiStakingRewardsERC4626` contracts allows to stake an ERC20 token and
+receieve multiple other ERC20 rewards.
+https://github.com/SetProtocol/index-coop-contracts/blob/master/contracts/staking/StakingRewards.sol
 
-_This contracts is designed to be used via a proxy and follows the ERC4626 standard.
+_Forked form SetProtocol
+This contracts is designed to be used via a proxy and follows the ERC4626 standard.
 This contracts needs at least two reward tokens to be used_
 
 ### DISTRIBUTOR_ROLE
@@ -22,7 +24,12 @@ Gets the role that is able to distribute rewards
 mapping(contract IERC20 => uint256) periodFinish
 ```
 
-Time at which distribution ends
+Gets the period finish for a reward token
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
 
 ### rewardRate
 
@@ -31,6 +38,11 @@ mapping(contract IERC20 => uint256) rewardRate
 ```
 
 Reward per second given to the staking contract, split among the staked tokens
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
 
 ### rewardsDuration
 
@@ -48,15 +60,25 @@ mapping(contract IERC20 => uint256) lastUpdateTime
 
 Last time `rewardPerTokenStored` was updated
 
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+
 ### rewardPerTokenStored
 
 ```solidity
 mapping(contract IERC20 => uint256) rewardPerTokenStored
 ```
 
-Helps to compute the amount earned by someone
+Helps to compute the amount earned by someone.
 Cumulates rewards accumulated for one token since the beginning.
 Stored as a uint so it is actually a float times the base of the reward token
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
 
 ### userRewardPerTokenPaid
 
@@ -67,6 +89,11 @@ mapping(contract IERC20 => mapping(address => uint256)) userRewardPerTokenPaid
 Stores for each account the `rewardPerToken`: we do the difference
 between the current and the old value to compute what has been earned by an account
 
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+
 ### rewards
 
 ```solidity
@@ -74,6 +101,11 @@ mapping(contract IERC20 => mapping(address => uint256)) rewards
 ```
 
 Stores for each account the accumulated rewards
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
 
 ### rewardToken1
 
@@ -150,6 +182,12 @@ Queries the last timestamp at which a reward was distributed
 _Returns the current timestamp if a reward is being distributed and the end of the staking
 period if staking is done_
 
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| token | contract IERC20 | The token for which the last time reward applicable is requested |
+
 ### rewardPerToken
 
 ```solidity
@@ -160,6 +198,12 @@ Used to actualize the `rewardPerTokenStored`
 
 _It adds to the reward per token: the time elapsed since the `rewardPerTokenStored` was
 last updated multiplied by the `rewardRate` divided by the number of tokens_
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| token | contract IERC20 | The token for which the reward per token is updated |
 
 ### earned
 
@@ -176,8 +220,8 @@ in reward per token from now and last time multiplied by the number of tokens st
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| token | contract IERC20 |  |
-| account | address | Address for which the request is made |
+| token | contract IERC20 | The token for which the rewards are earned |
+| account | address | The account for which the rewards are earned |
 
 #### Return Values
 
@@ -232,6 +276,8 @@ Gets the voting power for an account
 function approveUnderlyingWithPermit(uint256 val, uint256 deadline, uint8 v, bytes32 r, bytes32 s) external
 ```
 
+Grants approval to the staking contract to spend the underlying token using permits
+
 ### getReward
 
 ```solidity
@@ -239,6 +285,13 @@ function getReward(address who, contract IERC20 token) public
 ```
 
 Triggers a payment of the reward earned to the msg.sender
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| who | address | The account for which the rewards are paid |
+| token | contract IERC20 | The token for which the rewards are paid |
 
 ### notifyRewardAmount
 
@@ -248,13 +301,11 @@ function notifyRewardAmount(contract IERC20 token, uint256 reward) external
 
 Adds rewards to be distributed
 
-_This reward will be distributed during `rewardsDuration` set previously_
-
 #### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| token | contract IERC20 |  |
+| token | contract IERC20 | The token for which the rewards are added |
 | reward | uint256 | Amount of reward tokens to distribute |
 
 ### updateRewards
@@ -300,6 +351,19 @@ _Deposit/mint common workflow._
 function _earned(contract IERC20 token_, address account_, uint256 boostedBalance_, uint256 boostedTotalSupply_) internal view returns (uint256)
 ```
 
+Computes the amount earned by an account
+
+_Takes into account the boosted balance and the boosted total supply_
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| token_ | contract IERC20 | The token for which the rewards are computed |
+| account_ | address | The account for which the rewards are computed |
+| boostedBalance_ | uint256 | The boosted balance of the account |
+| boostedTotalSupply_ | uint256 | The boosted total supply |
+
 ### _updateReward
 
 ```solidity
@@ -312,8 +376,8 @@ Called frequently to update the staking parameters associated to an address
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| token | contract IERC20 |  |
-| account | address | Address of the account to update |
+| token | contract IERC20 | The token for which the rewards are updated |
+| account | address | The account for which the rewards are updated |
 
 ### _updateRewardDual
 
@@ -321,11 +385,29 @@ Called frequently to update the staking parameters associated to an address
 function _updateRewardDual(contract IERC20 token1, contract IERC20 token2, address account) internal
 ```
 
+Called frequently to update the staking parameters associated to an address
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| token1 | contract IERC20 | The first token for which the rewards are updated |
+| token2 | contract IERC20 | The second token for which the rewards are updated |
+| account | address | The account for which the rewards are updated |
+
 ### _updatingVotingPower
 
 ```solidity
 function _updatingVotingPower(address account) internal
 ```
+
+Updates the voting power of an account
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| account | address | The account for which the voting power is updated |
 
 ### _calculateBoostedBalance
 
@@ -333,9 +415,39 @@ function _updatingVotingPower(address account) internal
 function _calculateBoostedBalance(address account) internal view returns (uint256 boostedBalance_, uint256 boostedTotalSupply_)
 ```
 
+Computes the boosted balance and the boosted total supply of an account
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| account | address | The account for which the boosted balance and the boosted total supply are computed |
+
+#### Return Values
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| boostedBalance_ | uint256 | The boosted balance of the account |
+| boostedTotalSupply_ | uint256 | The boosted total supply |
+
 ### _getVotingPower
 
 ```solidity
 function _getVotingPower(address account) internal view returns (uint256 votingBalance, uint256 votingTotal)
 ```
+
+Computes the voting power of an account
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| account | address | The account for which the voting power is requested |
+
+#### Return Values
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| votingBalance | uint256 | The voting power of the account |
+| votingTotal | uint256 | The total voting power |
 
