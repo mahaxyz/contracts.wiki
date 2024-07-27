@@ -52,6 +52,12 @@ mapping(address => bool) isAddressBanned
 uint256 WEEK
 ```
 
+### initialize
+
+```solidity
+function initialize(address _maha, address _locker, address _governance, bytes32 _merkleRoot) external
+```
+
 ### _migrateLock
 
 ```solidity
