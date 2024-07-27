@@ -4,6 +4,8 @@
 
 Used to mint ZAI with collateral at a pre-defined rate
 
+_https://docs.maha.xyz/mechanics/peg-mechanics/peg-stablility-module-psm_
+
 ### zai
 
 ```solidity

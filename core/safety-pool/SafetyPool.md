@@ -2,6 +2,10 @@
 
 ## SafetyPool
 
+Used to pay off any bad debt that may occur in the protocol
+
+_https://docs.maha.xyz/mechanics/safety-pool_
+
 ### MANAGER_ROLE
 
 ```solidity
