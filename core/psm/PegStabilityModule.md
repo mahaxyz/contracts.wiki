@@ -7,7 +7,7 @@ Used to mint ZAI with collateral at a pre-defined rate
 ### zai
 
 ```solidity
-contract IZaiStablecoin zai
+contract IStablecoin zai
 ```
 
 Returns the Zai stablecoin

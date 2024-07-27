@@ -10,7 +10,7 @@ _This uses the odos router to swap tokens_
 ### zai
 
 ```solidity
-contract IZaiStablecoin zai
+contract IStablecoin zai
 ```
 
 ### psm

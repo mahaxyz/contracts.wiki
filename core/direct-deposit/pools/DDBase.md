@@ -5,7 +5,7 @@
 ### zai
 
 ```solidity
-contract IZaiStablecoin zai
+contract IStablecoin zai
 ```
 
 The ZAI Stablecoin

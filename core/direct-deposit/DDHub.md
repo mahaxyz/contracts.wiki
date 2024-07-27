@@ -9,7 +9,7 @@ _Has permissions to mint/burn ZAI_
 ### zai
 
 ```solidity
-contract IZaiStablecoin zai
+contract IStablecoin zai
 ```
 
 The ZAI stablecoin contract
