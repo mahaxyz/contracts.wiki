@@ -14,6 +14,8 @@ This contracts needs at least two reward tokens to be used_
 bytes32 DISTRIBUTOR_ROLE
 ```
 
+Gets the role that is able to distribute rewards
+
 ### periodFinish
 
 ```solidity
@@ -79,31 +81,63 @@ Stores for each account the accumulated rewards
 contract IERC20 rewardToken1
 ```
 
+Gets the first reward token for which the rewards are distributed
+
 ### rewardToken2
 
 ```solidity
 contract IERC20 rewardToken2
 ```
 
+Gets the second reward token for which the rewards are distributed
+
+### staking
+
+```solidity
+contract IOmnichainStaking staking
+```
+
+Gets the staking contract that returns the voting power of an account
+
+### _boostedTotalSupply
+
+```solidity
+uint256 _boostedTotalSupply
+```
+
+_Boosted total supply that is used to compute the rewards_
+
+### _totalVotingPower
+
+```solidity
+uint256 _totalVotingPower
+```
+
+_Total voting power of all the depositors_
+
+### _votingPower
+
+```solidity
+mapping(address => uint256) _votingPower
+```
+
+_Voting power of a depositor_
+
+### _boostedBalances
+
+```solidity
+mapping(address => uint256) _boostedBalances
+```
+
+_Boosted balances that are used to compute the rewards_
+
 ### __MultiStakingRewardsERC4626_init
 
 ```solidity
-function __MultiStakingRewardsERC4626_init(string name, string symbol, address _stakingToken, address _governance, address _rewardToken1, address _rewardToken2, uint256 _rewardsDuration) internal
+function __MultiStakingRewardsERC4626_init(string name, string symbol, address _stakingToken, address _governance, address _rewardToken1, address _rewardToken2, uint256 _rewardsDuration, address _staking) internal
 ```
 
 Initializes the staking contract with a first set of parameters
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| name | string |  |
-| symbol | string |  |
-| _stakingToken | address |  |
-| _governance | address |  |
-| _rewardToken1 | address | First ERC20 token given as reward |
-| _rewardToken2 | address | Second ERC20 token given as reward |
-| _rewardsDuration | uint256 | Duration of the staking contract |
 
 ### lastTimeRewardApplicable
 
@@ -119,7 +153,7 @@ period if staking is done_
 ### rewardPerToken
 
 ```solidity
-function rewardPerToken(contract IERC20 token) public view returns (uint256)
+function rewardPerToken(contract IERC20 token) external view returns (uint256)
 ```
 
 Used to actualize the `rewardPerTokenStored`
@@ -151,42 +185,52 @@ in reward per token from now and last time multiplied by the number of tokens st
 | ---- | ---- | ----------- |
 | [0] | uint256 | How much a given account earned rewards |
 
-### approveUnderlyingWithPermit
+### totalBoostedSupply
 
 ```solidity
-function approveUnderlyingWithPermit(uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) external
+function totalBoostedSupply() external view returns (uint256 boostedTotalSupply_)
 ```
 
-### _withdraw
+Gets the total supply of boosted tokens
+
+### boostedBalance
 
 ```solidity
-function _withdraw(address caller, address receiver, address owner, uint256 assets, uint256 shares) internal virtual
+function boostedBalance(address who) external view returns (uint256 boostedBalance_)
 ```
 
-_Withdraw/redeem common workflow._
+Gets the boosted balance for an account
 
-### _deposit
+_Code taken from
+https://github.com/curvefi/curve-dao-contracts/blob/master/contracts/gauges/LiquidityGaugeV5.vy#L191-L213_
+
+### totalVotingPower
 
 ```solidity
-function _deposit(address caller, address receiver, uint256 assets, uint256 shares) internal virtual
+function totalVotingPower() external view returns (uint256 supply)
 ```
 
-_Deposit/mint common workflow._
+Gets the total voting power of all the participants
 
-### _updateReward
+### votingPower
 
 ```solidity
-function _updateReward(contract IERC20 token, address account) internal
+function votingPower(address who) external view returns (uint256 balance)
 ```
 
-Called frequently to update the staking parameters associated to an address
+Gets the voting power for an account
 
 #### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| token | contract IERC20 |  |
-| account | address | Address of the account to update |
+| who | address | The account for which the voting power is requested |
+
+### approveUnderlyingWithPermit
+
+```solidity
+function approveUnderlyingWithPermit(uint256 val, uint256 deadline, uint8 v, bytes32 r, bytes32 s) external
+```
 
 ### getReward
 
@@ -212,4 +256,86 @@ _This reward will be distributed during `rewardsDuration` set previously_
 | ---- | ---- | ----------- |
 | token | contract IERC20 |  |
 | reward | uint256 | Amount of reward tokens to distribute |
+
+### updateRewards
+
+```solidity
+function updateRewards(contract IERC20 token, address who) external
+```
+
+Updates the rewards for an account
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| token | contract IERC20 | The token for which the rewards are updated |
+| who | address | The account for which the rewards are updated |
+
+### _rewardPerToken
+
+```solidity
+function _rewardPerToken(contract IERC20 _token, uint256 boostedTotalSupply_) internal view returns (uint256)
+```
+
+### _withdraw
+
+```solidity
+function _withdraw(address caller, address receiver, address owner, uint256 assets, uint256 shares) internal virtual
+```
+
+_Withdraw/redeem common workflow._
+
+### _deposit
+
+```solidity
+function _deposit(address caller, address receiver, uint256 assets, uint256 shares) internal virtual
+```
+
+_Deposit/mint common workflow._
+
+### _earned
+
+```solidity
+function _earned(contract IERC20 token_, address account_, uint256 boostedBalance_, uint256 boostedTotalSupply_) internal view returns (uint256)
+```
+
+### _updateReward
+
+```solidity
+function _updateReward(contract IERC20 token, address account) internal
+```
+
+Called frequently to update the staking parameters associated to an address
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| token | contract IERC20 |  |
+| account | address | Address of the account to update |
+
+### _updateRewardDual
+
+```solidity
+function _updateRewardDual(contract IERC20 token1, contract IERC20 token2, address account) internal
+```
+
+### _updatingVotingPower
+
+```solidity
+function _updatingVotingPower(address account) internal
+```
+
+### _calculateBoostedBalance
+
+```solidity
+function _calculateBoostedBalance(address account) internal view returns (uint256 boostedBalance_, uint256 boostedTotalSupply_)
+```
+
+### _getVotingPower
+
+```solidity
+function _getVotingPower(address account) internal view returns (uint256 votingBalance, uint256 votingTotal)
+```
 

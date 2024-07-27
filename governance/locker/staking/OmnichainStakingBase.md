@@ -103,12 +103,6 @@ address distributor
 
 Account that distributes staking rewards
 
-### constructor
-
-```solidity
-constructor() internal
-```
-
 ### __OmnichainStakingBase_init
 
 ```solidity
@@ -433,5 +427,11 @@ _Modifier to update the reward for a given account._
 
 ```solidity
 function _getTokenPower(uint256 amount) internal view virtual returns (uint256 power)
+```
+
+### totalVotes
+
+```solidity
+function totalVotes() external view returns (uint256 power)
 ```
 
