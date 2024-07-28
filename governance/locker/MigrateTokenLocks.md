@@ -64,6 +64,12 @@ function initialize(address _maha, address _locker, address _governance, bytes32
 function migrateLock(uint256 _value, uint256 _startDate, uint256 _endDate, uint256 _tokenId, address _who, uint256 _mahaReward, bytes32[] _proof) external returns (uint256)
 ```
 
+### migrateLockAndStakeBonus
+
+```solidity
+function migrateLockAndStakeBonus(uint256 _value, uint256 _startDate, uint256 _endDate, uint256 _tokenId, address _who, uint256 _mahaReward, bytes32[] _proof) external returns (uint256)
+```
+
 ### migrateLocks
 
 ```solidity
@@ -103,6 +109,6 @@ function toggleBanOwner(address _who) external
 ### _migrateLock
 
 ```solidity
-function _migrateLock(uint256 _value, uint256 _startDate, uint256 _endDate, uint256 _tokenId, address _who, uint256 _mahaReward, bytes32[] proof) internal returns (uint256)
+function _migrateLock(uint256 _value, uint256 _startDate, uint256 _endDate, uint256 _tokenId, address _who, uint256 _mahaReward, bytes32[] proof, bool stakeBonus) internal returns (uint256)
 ```
 
