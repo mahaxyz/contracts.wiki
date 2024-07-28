@@ -40,6 +40,12 @@ function getVotes(address account) external view returns (uint256)
 
 _Returns the current amount of votes that `account` has._
 
+### totalVotes
+
+```solidity
+function totalVotes() external view returns (uint256)
+```
+
 ### getPastVotes
 
 ```solidity

@@ -8,6 +8,12 @@
 function init() external
 ```
 
+### initWithData
+
+```solidity
+function initWithData(address _locker, address _weth, address _rewardToken1, uint256 _rewardsDuration, address _distributor) external
+```
+
 ### mint
 
 ```solidity

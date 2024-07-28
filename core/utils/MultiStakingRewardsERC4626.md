@@ -284,7 +284,7 @@ Grants approval to the staking contract to spend the underlying token using perm
 function getReward(address who, contract IERC20 token) public
 ```
 
-Triggers a payment of the reward earned
+Triggers a payment of the reward earned to the msg.sender
 
 #### Parameters
 

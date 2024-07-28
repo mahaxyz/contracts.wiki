@@ -33,18 +33,6 @@ struct LockedBalanceWithApr {
 constructor(address _omnichainStaking, address _omnichainStakingLp) public
 ```
 
-### getLockDetails
-
-```solidity
-function getLockDetails(address _userAddress) external view returns (struct VestUiHelper.LockedBalanceWithApr[])
-```
-
-### getLPLockDetails
-
-```solidity
-function getLPLockDetails(address _userAddress) external view returns (struct VestUiHelper.LockedBalanceWithApr[])
-```
-
 ### zeroToETH
 
 ```solidity

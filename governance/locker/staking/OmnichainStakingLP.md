@@ -8,16 +8,16 @@
 contract ILPOracle oracleLP
 ```
 
-### oracleZERO
+### oracleMAHA
 
 ```solidity
-contract IAggregatorV3Interface oracleZERO
+contract IAggregatorV3Interface oracleMAHA
 ```
 
 ### init
 
 ```solidity
-function init(address _locker, address _zeroToken, address _poolVoter, uint256 _rewardsDuration, address _lpOracle, address _zeroPythAggregator, address _owner, address _distributor) external
+function init(address _locker, address _weth, address _maha, uint256 _rewardsDuration, address _lpOracle, address _aggreagator, address _owner, address _distributor) external
 ```
 
 ### receive
