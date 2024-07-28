@@ -43,7 +43,7 @@ _Initializes the contract with the required contracts_
 ### zapIntoSafetyPool
 
 ```solidity
-function zapIntoSafetyPool(contract IPegStabilityModule psm, contract IERC20 asset, uint256 amountIn) external
+function zapIntoSafetyPool(contract IPegStabilityModule psm, uint256 amountIn) external
 ```
 
 Allows a user to zap into the safety pool
@@ -52,8 +52,7 @@ Allows a user to zap into the safety pool
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| psm | contract IPegStabilityModule | The Peg Stability Module |
-| asset | contract IERC20 | The asset to zap |
+| psm | contract IPegStabilityModule | The Peg Stability Module for the asset |
 | amountIn | uint256 | The amount to zap |
 
 ### sweep
