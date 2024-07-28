@@ -266,6 +266,34 @@ _Fee is calculated as (amount * (MAX_FEE_BPS - fee)) / MAX_FEE_BPS_
 | _amount | uint256 | The amount of ZAI |
 | _fee | uint256 | The fee to be charged in BPS |
 
+### mintAmountIn
+
+```solidity
+function mintAmountIn(uint256 amountAssetsIn) external view returns (uint256 shares)
+```
+
+Calculates how much ZAI should be minted for a given amount of collateral
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| amountAssetsIn | uint256 | The amount of collateral |
+
+### redeemAmountOut
+
+```solidity
+function redeemAmountOut(uint256 amountAssetsOut) external view returns (uint256 shares)
+```
+
+Calculates how much ZAI should be redeemed for a given amount of collateral
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| amountAssetsOut | uint256 | The amount of collateral |
+
 ### feesCollected
 
 ```solidity
