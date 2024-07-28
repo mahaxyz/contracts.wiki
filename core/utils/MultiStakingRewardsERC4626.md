@@ -284,7 +284,7 @@ Grants approval to the staking contract to spend the underlying token using perm
 function getReward(address who, contract IERC20 token) public
 ```
 
-Triggers a payment of the reward earned to the msg.sender
+Triggers a payment of the reward earned
 
 #### Parameters
 
@@ -292,6 +292,20 @@ Triggers a payment of the reward earned to the msg.sender
 | ---- | ---- | ----------- |
 | who | address | The account for which the rewards are paid |
 | token | contract IERC20 | The token for which the rewards are paid |
+
+### getRewardDual
+
+```solidity
+function getRewardDual(address who) public
+```
+
+Triggers a payment of the rewards earned for both tokens
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| who | address | The account for which the rewards are paid |
 
 ### notifyRewardAmount
 
