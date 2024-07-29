@@ -43,6 +43,8 @@ function getTargetAssets(uint256) external view returns (uint256)
 Determines what the position should be based on current assets
 and the custom plan rules.
 
+_The `currentAssets` arguement is not used in this plan._
+
 #### Parameters
 
 | Name | Type | Description |
