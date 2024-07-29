@@ -2,15 +2,8 @@
 
 ## ZapUSDCZAICuve
 
-_This contract allows users to perform a Zap operation by swapping usdc for zai tokens, adding liquidity to curve
-LP, and staking LP
-tokens._
-
-### odos
-
-```solidity
-address odos
-```
+_This contract allows users to perform a Zap operation by swapping collateral for zai tokens, adding liquidity to
+curve LP, and staking the LP tokens._
 
 ### staking
 
@@ -18,22 +11,22 @@ address odos
 contract IERC4626 staking
 ```
 
+### pool
+
+```solidity
+contract ICurveStableSwapNG pool
+```
+
 ### zai
 
 ```solidity
-contract IERC20 zai
+contract IERC20Metadata zai
 ```
 
-### usdc
+### collateral
 
 ```solidity
-contract IERC20 usdc
-```
-
-### lp
-
-```solidity
-contract IERC20 lp
+contract IERC20Metadata collateral
 ```
 
 ### psm
@@ -48,10 +41,10 @@ contract IPegStabilityModule psm
 error OdosSwapFailed()
 ```
 
-### USDCTransferFailed
+### CollateralTransferFailed
 
 ```solidity
-error USDCTransferFailed()
+error CollateralTransferFailed()
 ```
 
 ### ZaiTransferFailed
@@ -60,10 +53,16 @@ error USDCTransferFailed()
 error ZaiTransferFailed()
 ```
 
+### Zapped
+
+```solidity
+event Zapped(address user, uint256 collateralAmount, uint256 zaiAmount, uint256 newStakedAmount)
+```
+
 ### constructor
 
 ```solidity
-constructor(address _odos, address _staking, address _zai, address _usdc, address _lp, address _psm) public
+constructor(address _staking, address _psm) public
 ```
 
 _Initializes the contract with the required contracts_
@@ -71,13 +70,13 @@ _Initializes the contract with the required contracts_
 ### zapUsdcIntoLP
 
 ```solidity
-function zapUsdcIntoLP(uint256 usdcAmount, bytes odosSwapData) external
+function zapUsdcIntoLP(uint256 collateralAmount, uint256 minLpAmount) external
 ```
 
 ### zapZaiUsdcIntoLP
 
 ```solidity
-function zapZaiUsdcIntoLP(uint256 zaiAmount, uint256 usdcAmount, bytes odosSwapData) external
+function zapZaiUsdcIntoLP(uint256 zaiAmount, uint256 collateralAmount, uint256 minLpAmount) external
 ```
 
 ### sweep
