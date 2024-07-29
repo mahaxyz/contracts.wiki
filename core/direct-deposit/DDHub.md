@@ -228,6 +228,14 @@ _Callable by governance only_
 function sweepFees(contract IDDPool pool) external
 ```
 
+Sweeps fees from a specific pool
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| pool | contract IDDPool | The pool to sweep fees for |
+
 ### evaluatePoolAction
 
 ```solidity
