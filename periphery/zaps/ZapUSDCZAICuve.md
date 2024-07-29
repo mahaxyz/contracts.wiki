@@ -73,11 +73,34 @@ _Initializes the contract with the required contracts_
 function zapUsdcIntoLP(uint256 collateralAmount, uint256 minLpAmount) external
 ```
 
+Zaps collateral into ZAI LP tokens
+
+_This function is used when the user only has collateral tokens._
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| collateralAmount | uint256 | The amount of collateral to zap |
+| minLpAmount | uint256 | The minimum amount of LP tokens to stake |
+
 ### zapZaiUsdcIntoLP
 
 ```solidity
 function zapZaiUsdcIntoLP(uint256 zaiAmount, uint256 collateralAmount, uint256 minLpAmount) external
 ```
+
+Zaps ZAI and collateral into LP tokens
+
+_This function is used when the user already has ZAI tokens._
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| zaiAmount | uint256 | The amount of ZAI to zap |
+| collateralAmount | uint256 | The amount of collateral to zap |
+| minLpAmount | uint256 | The minimum amount of LP tokens to stake |
 
 ### sweep
 
