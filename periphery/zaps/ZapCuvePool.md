@@ -1,6 +1,6 @@
 # Solidity API
 
-## ZapUSDCZAICuve
+## ZapCuvePool
 
 _This contract allows users to perform a Zap operation by swapping collateral for zai tokens, adding liquidity to
 curve LP, and staking the LP tokens._
@@ -35,6 +35,12 @@ contract IERC20Metadata collateral
 contract IPegStabilityModule psm
 ```
 
+### decimalOffset
+
+```solidity
+uint256 decimalOffset
+```
+
 ### OdosSwapFailed
 
 ```solidity
@@ -67,10 +73,10 @@ constructor(address _staking, address _psm) public
 
 _Initializes the contract with the required contracts_
 
-### zapUsdcIntoLP
+### zapIntoLP
 
 ```solidity
-function zapUsdcIntoLP(uint256 collateralAmount, uint256 minLpAmount) external
+function zapIntoLP(uint256 collateralAmount, uint256 minLpAmount) external
 ```
 
 Zaps collateral into ZAI LP tokens
@@ -84,10 +90,10 @@ _This function is used when the user only has collateral tokens._
 | collateralAmount | uint256 | The amount of collateral to zap |
 | minLpAmount | uint256 | The minimum amount of LP tokens to stake |
 
-### zapZaiUsdcIntoLP
+### zapWithZaiIntoLP
 
 ```solidity
-function zapZaiUsdcIntoLP(uint256 zaiAmount, uint256 collateralAmount, uint256 minLpAmount) external
+function zapWithZaiIntoLP(uint256 zaiAmount, uint256 collateralAmount, uint256 minLpAmount) external
 ```
 
 Zaps ZAI and collateral into LP tokens
