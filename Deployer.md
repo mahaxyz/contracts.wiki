@@ -14,3 +14,9 @@ event Deploy(address addr)
 function deploy(bytes bytecode, uint256 _salt) external
 ```
 
+### deployWithAssert
+
+```solidity
+function deployWithAssert(bytes bytecode, uint256 _salt, address target) external
+```
+

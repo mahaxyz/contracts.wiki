@@ -14,22 +14,16 @@ contract IOmnichainStaking lpStaking
 contract IOmnichainStaking tokenStaking
 ```
 
-### voter
-
-```solidity
-contract IPoolVoter voter
-```
-
 ### init
 
 ```solidity
-function init(address _owner, address _tokenStaking, address _lpStaking, address _voter) external
+function init(address _owner, address _tokenStaking, address _lpStaking) external
 ```
 
 ### setAddresses
 
 ```solidity
-function setAddresses(address _tokenStaking, address _lpStaking, address _voter) external
+function setAddresses(address _tokenStaking, address _lpStaking) external
 ```
 
 ### getVotes
@@ -54,12 +48,6 @@ function getPastVotes(address account, uint256 timepoint) external view returns 
 
 _Returns the amount of votes that `account` had at a specific moment in the past. If the `clock()` is
 configured to use block numbers, this will return the value at the end of the corresponding block._
-
-### reset
-
-```solidity
-function reset(address _who) external
-```
 
 ### getPastTotalSupply
 
