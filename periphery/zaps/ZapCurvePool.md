@@ -1,6 +1,14 @@
 # Solidity API
 
-## ZapCuvePool
+## ICurveRouter
+
+### add_liquidity
+
+```solidity
+function add_liquidity(address _pool, uint256[3] _deposit_amounts, uint256 _min_mint_amount) external returns (uint256)
+```
+
+## ZapCurvePool
 
 _This contract allows users to perform a Zap operation by swapping collateral for zai tokens, adding liquidity to
 curve LP, and staking the LP tokens._
@@ -15,6 +23,12 @@ contract IERC4626 staking
 
 ```solidity
 contract ICurveStableSwapNG pool
+```
+
+### router
+
+```solidity
+contract ICurveRouter router
 ```
 
 ### zai
@@ -68,7 +82,7 @@ event Zapped(address user, uint256 collateralAmount, uint256 zaiAmount, uint256 
 ### constructor
 
 ```solidity
-constructor(address _staking, address _psm) public
+constructor(address _staking, address _psm, address _router) public
 ```
 
 _Initializes the contract with the required contracts_
