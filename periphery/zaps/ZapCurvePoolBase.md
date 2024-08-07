@@ -1,14 +1,6 @@
 # Solidity API
 
-## ICurveRouter
-
-### add_liquidity
-
-```solidity
-function add_liquidity(address _pool, uint256[3] _deposit_amounts, uint256 _min_mint_amount) external returns (uint256)
-```
-
-## ZapCurvePool
+## ZapCurvePoolBase
 
 _This contract allows users to perform a Zap operation by swapping collateral for zai tokens, adding liquidity to
 curve LP, and staking the LP tokens._
@@ -23,12 +15,6 @@ contract IERC4626 staking
 
 ```solidity
 contract ICurveStableSwapNG pool
-```
-
-### router
-
-```solidity
-contract ICurveRouter router
 ```
 
 ### zai
@@ -55,6 +41,12 @@ contract IPegStabilityModule psm
 uint256 decimalOffset
 ```
 
+### me
+
+```solidity
+address me
+```
+
 ### OdosSwapFailed
 
 ```solidity
@@ -67,10 +59,10 @@ error OdosSwapFailed()
 error CollateralTransferFailed()
 ```
 
-### ZaiTransferFailed
+### TokenTransferFailed
 
 ```solidity
-error ZaiTransferFailed()
+error TokenTransferFailed()
 ```
 
 ### Zapped
@@ -82,27 +74,10 @@ event Zapped(address user, uint256 collateralAmount, uint256 zaiAmount, uint256 
 ### constructor
 
 ```solidity
-constructor(address _staking, address _psm, address _router) public
+constructor(address _staking, address _psm) internal
 ```
 
 _Initializes the contract with the required contracts_
-
-### zapIntoLP
-
-```solidity
-function zapIntoLP(uint256 collateralAmount, uint256 minLpAmount) external
-```
-
-Zaps collateral into ZAI LP tokens
-
-_This function is used when the user only has collateral tokens._
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| collateralAmount | uint256 | The amount of collateral to zap |
-| minLpAmount | uint256 | The minimum amount of LP tokens to stake |
 
 ### zapWithZaiIntoLP
 
@@ -122,9 +97,9 @@ _This function is used when the user already has ZAI tokens._
 | collateralAmount | uint256 | The amount of collateral to zap |
 | minLpAmount | uint256 | The minimum amount of LP tokens to stake |
 
-### sweep
+### _sweep
 
 ```solidity
-function sweep() public
+function _sweep(contract IERC20Metadata token) internal
 ```
 
