@@ -2,14 +2,6 @@
 
 ## XERC20
 
-### FACTORY
-
-```solidity
-address FACTORY
-```
-
-The address of the factory which deployed this contract
-
 ### lockbox
 
 ```solidity
