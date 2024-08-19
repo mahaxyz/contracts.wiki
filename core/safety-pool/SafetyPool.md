@@ -62,3 +62,11 @@ function _withdraw(address caller, address receiver, address owner, uint256 asse
 
 _Withdraw/redeem common workflow._
 
+### _calculateBoostedBalance
+
+```solidity
+function _calculateBoostedBalance(address account) internal view returns (uint256 boostedBalance_, uint256 boostedTotalSupply_)
+```
+
+_Override the _calculateBoostedBalance function to account for the withdrawal queue_
+

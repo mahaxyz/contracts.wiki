@@ -426,7 +426,7 @@ Updates the voting power of an account
 ### _calculateBoostedBalance
 
 ```solidity
-function _calculateBoostedBalance(address account) internal view returns (uint256 boostedBalance_, uint256 boostedTotalSupply_)
+function _calculateBoostedBalance(address account) internal view virtual returns (uint256 boostedBalance_, uint256 boostedTotalSupply_)
 ```
 
 Computes the boosted balance and the boosted total supply of an account
