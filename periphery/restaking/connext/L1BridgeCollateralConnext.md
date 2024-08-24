@@ -1,6 +1,6 @@
 # Solidity API
 
-## L1BridgeCollateral
+## L1BridgeCollateralConnext
 
 ### xZAI
 

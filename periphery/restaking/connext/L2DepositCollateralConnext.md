@@ -1,6 +1,6 @@
 # Solidity API
 
-## L2DepositCollateral
+## L2DepositCollateralConnext
 
 Allows L2 minting of xZAI tokens in exchange for deposited assets
 
