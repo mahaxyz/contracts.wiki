@@ -1,6 +1,6 @@
 # Solidity API
 
-## DDHub
+## DDHubBase
 
 This is the main contract responsible for managing pools.
 
@@ -256,4 +256,16 @@ Evaluates the actions to take for a pool
 | ---- | ---- | ----------- |
 | toWithdraw | uint256 | The amount of ZAI to withdraw |
 | toSupply | uint256 | The amount of ZAI to supply |
+
+### _mint
+
+```solidity
+function _mint(uint256 amount, address dest) internal virtual
+```
+
+### _burn
+
+```solidity
+function _burn(uint256 amount, address dest) internal virtual
+```
 

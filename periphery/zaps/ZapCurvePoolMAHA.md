@@ -5,25 +5,19 @@
 ### maha
 
 ```solidity
-contract IERC20 maha
-```
-
-### odos
-
-```solidity
-address odos
+contract IERC20Metadata maha
 ```
 
 ### constructor
 
 ```solidity
-constructor(address _staking, contract IERC20 _maha, address _psm, address _odos) public
+constructor(address _staking, address _maha, address _psm) public
 ```
 
 ### zapIntoLP
 
 ```solidity
-function zapIntoLP(uint256 collateralAmount, uint256 minLpAmount) public
+function zapIntoLP(uint256 collateralAmount, uint256 minLpAmount) external
 ```
 
 Zaps collateral into ZAI LP tokens
@@ -36,22 +30,4 @@ _This function is used when the user only has collateral tokens._
 | ---- | ---- | ----------- |
 | collateralAmount | uint256 | The amount of collateral to zap |
 | minLpAmount | uint256 | The minimum amount of LP tokens to stake |
-
-### zapIntoLPWithOdos
-
-```solidity
-function zapIntoLPWithOdos(contract IERC20 swapAsset, uint256 swapAmount, uint256 minLpAmount, bytes odosCallData) external payable
-```
-
-### _zapIntoLP
-
-```solidity
-function _zapIntoLP(uint256 collateralAmount, uint256 minLpAmount) internal
-```
-
-### _addLiquidity
-
-```solidity
-function _addLiquidity(uint256 zaiAmt, uint256 collatAmt, uint256 minLp) internal virtual
-```
 

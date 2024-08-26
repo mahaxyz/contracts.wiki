@@ -14,7 +14,7 @@ contract IERC4626 staking
 ### pool
 
 ```solidity
-contract IERC20Metadata pool
+contract ICurveStableSwapNG pool
 ```
 
 ### zai
@@ -101,11 +101,5 @@ _This function is used when the user already has ZAI tokens._
 
 ```solidity
 function _sweep(contract IERC20Metadata token) internal
-```
-
-### _addLiquidity
-
-```solidity
-function _addLiquidity(uint256 zaiAmt, uint256 collatAmt, uint256 minLp) internal virtual
 ```
 

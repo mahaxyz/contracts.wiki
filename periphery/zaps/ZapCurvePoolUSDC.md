@@ -25,9 +25,3 @@ _This function is used when the user only has collateral tokens._
 | collateralAmount | uint256 | The amount of collateral to zap |
 | minLpAmount | uint256 | The minimum amount of LP tokens to stake |
 
-### _addLiquidity
-
-```solidity
-function _addLiquidity(uint256 zaiAmt, uint256 collatAmt, uint256 minLp) internal virtual
-```
-

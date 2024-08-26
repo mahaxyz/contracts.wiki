@@ -18,6 +18,12 @@ address hub
 
 The Direct Deposit module hub
 
+### me
+
+```solidity
+address me
+```
+
 ### __DDBBase_init
 
 ```solidity
