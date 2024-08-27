@@ -107,6 +107,12 @@ function sweep(uint256 amount) public payable
 function setAllowedBridgeSweeper(address _sweeper, bool _allowed) external
 ```
 
+### setStargatePool
+
+```solidity
+function setStargatePool(address _stargate) external
+```
+
 ### recoverERC20
 
 ```solidity
