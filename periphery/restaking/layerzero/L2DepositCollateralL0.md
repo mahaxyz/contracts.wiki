@@ -71,18 +71,6 @@ mapping(address => bool) allowedBridgeSweepers
 
 The mapping of allowed addresses that can trigger the bridge function
 
-### Deposit
-
-```solidity
-event Deposit(address from, uint256 amountIn, uint256 amountOut)
-```
-
-### BridgeSwept
-
-```solidity
-event BridgeSwept(bytes32 bridgeTargetAddress, address caller, uint256 balance)
-```
-
 ### initialize
 
 ```solidity

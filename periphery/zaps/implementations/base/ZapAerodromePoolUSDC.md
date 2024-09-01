@@ -1,17 +1,11 @@
 # Solidity API
 
-## ZapCurvePoolMAHA
-
-### maha
-
-```solidity
-contract IERC20Metadata maha
-```
+## ZapAerodromePoolUSDC
 
 ### constructor
 
 ```solidity
-constructor(address _staking, address _maha, address _psm) public
+constructor(address _staking, address _bridge, address _router) public
 ```
 
 ### zapIntoLP
@@ -30,4 +24,10 @@ _This function is used when the user only has collateral tokens._
 | ---- | ---- | ----------- |
 | collateralAmount | uint256 | The amount of collateral to zap |
 | minLpAmount | uint256 | The minimum amount of LP tokens to stake |
+
+### zapOutOfLP
+
+```solidity
+function zapOutOfLP(uint256 amount, uint256 minCollateralAmount) external
+```
 
