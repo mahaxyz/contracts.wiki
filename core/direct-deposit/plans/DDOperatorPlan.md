@@ -25,7 +25,7 @@ bytes32 OPERATOR_ROLE
 ### constructor
 
 ```solidity
-constructor(uint48 _initialDelay, address _governance) public
+constructor(uint48 _initialDelay, address _governance, uint256 _targetAssets) public
 ```
 
 ### setTargetAssets
