@@ -113,3 +113,9 @@ function recoverERC20(address _token, uint256 _amount, address _to) external
 function setRate(uint256 _rate) external
 ```
 
+### flashLoan
+
+```solidity
+function flashLoan(uint256 _amount, bytes _data) external
+```
+
