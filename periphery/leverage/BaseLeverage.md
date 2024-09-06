@@ -54,6 +54,24 @@ function repayDebtWithCollateral(struct ILoopingStrategy.RepayDebtWithCollateral
 
 _flash loan to execute repay debt with collateral_
 
+### _swapExactIn
+
+```solidity
+function _swapExactIn(address swapper, address from, address to, uint256 amtIn, uint256 minAmtOut, bytes data) internal
+```
+
+### _swapExactOut
+
+```solidity
+function _swapExactOut(address swapper, address from, address to, uint256 amtOut, uint256 maxAmtIn, bytes data) internal
+```
+
+### _ensureApprove
+
+```solidity
+function _ensureApprove(address _token, address _to, uint256 _amt) internal
+```
+
 ### _increasePos
 
 ```solidity
@@ -76,12 +94,6 @@ function _decreasePos(struct ILoopingStrategy.DecreasePosParams params) internal
 
 ```solidity
 function _reducePos(address collPool, uint256 collAmt, address borrToken, uint256 repayAmt, address onBehalfOf) internal virtual returns (uint256)
-```
-
-### _ensureApprove
-
-```solidity
-function _ensureApprove(address _token, address _to, uint256 _amt) internal
 ```
 
 ### receive
