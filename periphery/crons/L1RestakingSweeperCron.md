@@ -10,12 +10,6 @@ function process() external
 
 ## L1RestakingSweeperCron
 
-### gelatoooooo
-
-```solidity
-address gelatoooooo
-```
-
 ### usdc
 
 ```solidity
@@ -34,16 +28,10 @@ uint256 limit
 contract IL1BridgeCollateralL0 depositCollateralL0
 ```
 
-### initialize
+### constructor
 
 ```solidity
-function initialize(address _usdc, uint256 _limit, address _depositCollateralL0, address _governance) public
-```
-
-### receive
-
-```solidity
-receive() external payable
+constructor(address _usdc, uint256 _limit, address _depositCollateralL0, address _governance) public
 ```
 
 ### setSweepLimit
@@ -62,17 +50,5 @@ function usdcToSweep() public view returns (uint256)
 
 ```solidity
 function shouldExecute() public view returns (bool)
-```
-
-### execute
-
-```solidity
-function execute() public payable
-```
-
-### refundETH
-
-```solidity
-function refundETH() public
 ```
 
