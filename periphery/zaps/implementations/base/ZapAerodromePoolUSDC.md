@@ -25,6 +25,18 @@ _This function is used when the user only has collateral tokens._
 | collateralAmount | uint256 | The amount of collateral to zap |
 | minLpAmount | uint256 | The minimum amount of LP tokens to stake |
 
+### _zapDepegged
+
+```solidity
+function _zapDepegged(uint256 collateralAmount, uint256 minLpAmount) internal
+```
+
+### _zapNormal
+
+```solidity
+function _zapNormal(uint256 collateralAmount, uint256 minLpAmount) internal
+```
+
 ### zapOutOfLP
 
 ```solidity

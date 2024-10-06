@@ -14,6 +14,12 @@ contract IL2DepositCollateralL0 bridge
 contract IAerodromeRouter router
 ```
 
+### factory
+
+```solidity
+address factory
+```
+
 ### constructor
 
 ```solidity
