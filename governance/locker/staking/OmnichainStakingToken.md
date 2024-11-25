@@ -2,10 +2,10 @@
 
 ## OmnichainStakingToken
 
-### init
+### initialize
 
 ```solidity
-function init(address _locker, address _weth, address _maha, uint256 _rewardsDuration, address _owner, address _distributor) external
+function initialize(address _locker, address _zai, address _maha, uint256 _rewardsDuration, address _owner, address _distributor) external
 ```
 
 ### _getTokenPower

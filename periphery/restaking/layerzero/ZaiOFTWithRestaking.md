@@ -11,13 +11,13 @@ address restaker
 ### constructor
 
 ```solidity
-constructor(string name, string symbol, address _lzEndpoint) public
+constructor(address _lzEndpoint, address _owner) public
 ```
 
-### setRestaker
+### setRestakerZAI
 
 ```solidity
-function setRestaker(address _restaking) external
+function setRestakerZAI(address _restaking) external
 ```
 
 ### restakingMint

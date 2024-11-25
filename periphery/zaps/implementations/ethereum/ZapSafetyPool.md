@@ -20,6 +20,12 @@ contract IERC20 zai
 
 The ZAI stablecoin
 
+### odos
+
+```solidity
+address odos
+```
+
 ### TokenTransferFailed
 
 ```solidity
@@ -35,7 +41,7 @@ error ZaiTransferFailed()
 ### constructor
 
 ```solidity
-constructor(address _safetyPool, address _zai) public
+constructor(address _safetyPool, address _zai, address _odos) public
 ```
 
 _Initializes the contract with the required contracts_
@@ -54,6 +60,12 @@ Allows a user to zap into the safety pool
 | ---- | ---- | ----------- |
 | psm | contract IPegStabilityModule | The Peg Stability Module for the asset |
 | amountIn | uint256 | The amount to zap |
+
+### zapIntoSafetyPoolWithOdos
+
+```solidity
+function zapIntoSafetyPoolWithOdos(contract IPegStabilityModule psm, contract IERC20 swapAsset, uint256 swapAmount, uint256 minShares, bytes odosCallData) external payable
+```
 
 ### sweep
 

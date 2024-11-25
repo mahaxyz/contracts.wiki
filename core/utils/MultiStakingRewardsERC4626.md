@@ -163,13 +163,43 @@ mapping(address => uint256) _boostedBalances
 
 _Boosted balances that are used to compute the rewards_
 
+### withdrawalDelay
+
+```solidity
+uint256 withdrawalDelay
+```
+
+### withdrawalTimestamp
+
+```solidity
+mapping(address => uint256) withdrawalTimestamp
+```
+
+### withdrawalAmount
+
+```solidity
+mapping(address => uint256) withdrawalAmount
+```
+
 ### __MultiStakingRewardsERC4626_init
 
 ```solidity
-function __MultiStakingRewardsERC4626_init(string name, string symbol, address _stakingToken, address _governance, address _rewardToken1, address _rewardToken2, uint256 _rewardsDuration, address _staking) internal
+function __MultiStakingRewardsERC4626_init(string name, string symbol, address _stakingToken, uint256 _withdrawalDelay, address _governance, address _rewardToken1, address _rewardToken2, uint256 _rewardsDuration, address _staking) internal
 ```
 
 Initializes the staking contract with a first set of parameters
+
+### queueWithdrawal
+
+```solidity
+function queueWithdrawal(uint256 shares) external
+```
+
+### cancelWithdrawal
+
+```solidity
+function cancelWithdrawal() external
+```
 
 ### lastTimeRewardApplicable
 
@@ -346,7 +376,7 @@ function _rewardPerToken(contract IERC20 _token, uint256 boostedTotalSupply_) in
 ### _withdraw
 
 ```solidity
-function _withdraw(address caller, address receiver, address owner, uint256 assets, uint256 shares) internal virtual
+function _withdraw(address caller, address receiver, address owner, uint256 assets, uint256 shares) internal
 ```
 
 _Withdraw/redeem common workflow._
