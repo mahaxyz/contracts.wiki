@@ -4,6 +4,12 @@
 
 Credits any collateral bridged from various L2s via layerzero into the adapter for accounting purposes.
 
+### EXECUTOR_ROLE
+
+```solidity
+bytes32 EXECUTOR_ROLE
+```
+
 ### adapter
 
 ```solidity
@@ -36,26 +42,30 @@ contract IERC20 collateral
 
 The collateral token address - will be sent via bridge from L2
 
+### odos
+
+```solidity
+address odos
+```
+
+The odos contract address
+
 ### constructor
 
 ```solidity
-constructor(contract IPegStabilityModule _psm, address _adapter, address _endpoint) public
+constructor(contract IPegStabilityModule _psm, address _adapter) public
 ```
-
-### _lzReceive
-
-```solidity
-function _lzReceive(struct Origin, bytes32, bytes, address, bytes) internal virtual
-```
-
-_Internal function to handle the receive on the LayerZero endpoint.
-_executor The address of the executor.
-_extraData Additional data._
 
 ### process
 
 ```solidity
 function process() public
+```
+
+### processWithOdos
+
+```solidity
+function processWithOdos(contract IERC20 token, bytes data) public
 ```
 
 ### recall

@@ -27,7 +27,7 @@ _Uses total assets and total supply from the collateral to compute the ratio._
 ### feesCollected
 
 ```solidity
-function feesCollected() public view returns (uint256)
+function feesCollected() public view returns (uint256 yield)
 ```
 
 Transfers yield from the collateral to the fee distributor if yield exceeds debt.

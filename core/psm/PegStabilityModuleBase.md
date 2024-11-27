@@ -6,6 +6,18 @@ Used to mint ZAI with collateral at a pre-defined rate
 
 _https://docs.maha.xyz/mechanics/peg-mechanics/peg-stablility-module-psm_
 
+### PAUSER_ROLE
+
+```solidity
+bytes32 PAUSER_ROLE
+```
+
+### FEE_COLLECTOR_ROLE
+
+```solidity
+bytes32 FEE_COLLECTOR_ROLE
+```
+
 ### zai
 
 ```solidity
@@ -132,6 +144,16 @@ Returns the current rate of ZAI/Collateral
 function sweepFees() external
 ```
 
+Collects fees from the collateral pool
+
+### togglePause
+
+```solidity
+function togglePause() external
+```
+
+Pauses the contract
+
 ### updateCaps
 
 ```solidity
@@ -183,7 +205,7 @@ _Only callable by the admin_
 ### toCollateralAmount
 
 ```solidity
-function toCollateralAmount(uint256 _amount) public view returns (uint256)
+function toCollateralAmount(uint256 _shares) public view returns (uint256)
 ```
 
 Converts ZAI amount to collateral
@@ -192,7 +214,7 @@ Converts ZAI amount to collateral
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| _amount | uint256 | The amount of ZAI |
+| _shares | uint256 |  |
 
 #### Return Values
 
