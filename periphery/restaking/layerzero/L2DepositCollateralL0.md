@@ -101,6 +101,12 @@ function setAllowedBridgeSweeper(address _sweeper, bool _allowed) external
 function setStargatePool(address _stargate) external
 ```
 
+### setSlippage
+
+```solidity
+function setSlippage(uint256 _slippage) external
+```
+
 ### recoverERC20
 
 ```solidity
