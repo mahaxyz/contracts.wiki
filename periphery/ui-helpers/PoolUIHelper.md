@@ -14,6 +14,12 @@ contract IERC20 maha
 contract IERC20 zai
 ```
 
+### szai
+
+```solidity
+contract IERC20 szai
+```
+
 ### usdc
 
 ```solidity
@@ -36,13 +42,15 @@ struct PoolInfoResponse {
   uint256 userShareE18;
   uint256 zaiTotalSupply;
   uint256 zaiUserBalance;
+  uint256 szaiTotalSupply;
+  uint256 szaiUserBalance;
 }
 ```
 
 ### constructor
 
 ```solidity
-constructor(address _maha, address _zai, address _usdc) public
+constructor(address _maha, address _zai, address _szai, address _usdc) public
 ```
 
 ### getPoolInfo
