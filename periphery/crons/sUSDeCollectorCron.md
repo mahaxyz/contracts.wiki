@@ -26,12 +26,6 @@ address ODOS
 contract IERC4626 SZAI
 ```
 
-### OFT_ADAPTER
-
-```solidity
-contract IOFT OFT_ADAPTER
-```
-
 ### ZAI
 
 ```solidity
@@ -50,16 +44,16 @@ contract IERC20 SUSDE
 address treasury
 ```
 
-### remoteDestination
+### mahaBuyback
 
 ```solidity
-address remoteDestination
+address mahaBuyback
 ```
 
-### remoteEID
+### mahaStakers
 
 ```solidity
-uint32 remoteEID
+address mahaStakers
 ```
 
 ### RevenueDistributed
@@ -77,7 +71,7 @@ event RevenueCollected(uint256 amount)
 ### constructor
 
 ```solidity
-constructor(address _odos, address _sZAI, address _sUSDe, address _adapter) public
+constructor(address _odos, address _sZAI, address _sUSDe) public
 ```
 
 ### execute
@@ -97,18 +91,10 @@ Executes a transaction on the ODOS router, distributing revenue to sZAI and MAHA
 ### setDestinationAddresses
 
 ```solidity
-function setDestinationAddresses(address _treasury, address _remoteAddr, uint32 _dstEID) external
+function setDestinationAddresses(address _treasury, address _mahaStakers, address _mahaBuybacks) external
 ```
 
 Sets the destination addresses for cross-chain transfers.
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| _treasury | address | The address of the treasury. |
-| _remoteAddr | address | The address of the remote destination. |
-| _dstEID | uint32 | The destination Endpoint ID from layerzero |
 
 ### refund
 
@@ -125,42 +111,6 @@ _Only callable by owner of the contract_
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | token | contract IERC20 | The ERC20 token to be refunded. |
-
-### _bridgeToBase
-
-```solidity
-function _bridgeToBase(uint256 _amount) internal
-```
-
-Bridges the specified amount of ZAI to the remote chain.
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| _amount | uint256 | The amount of ZAI to be bridged. |
-
-### _addressToBytes32
-
-```solidity
-function _addressToBytes32(address _addr) internal pure returns (bytes32)
-```
-
-Converts an address to a bytes32 format.
-
-_This is necessary for cross-chain transfers where addresses need to be converted to bytes32._
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| _addr | address | The address to convert. |
-
-#### Return Values
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| [0] | bytes32 | The converted bytes32 representation of the address. |
 
 ### _calculatePercentage
 
