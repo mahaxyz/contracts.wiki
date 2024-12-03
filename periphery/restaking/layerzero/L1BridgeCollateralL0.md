@@ -53,7 +53,7 @@ The odos contract address
 ### constructor
 
 ```solidity
-constructor(contract IPegStabilityModule _psm, address _adapter) public
+constructor(contract IPegStabilityModule _psm, address _adapter, address _odos) public
 ```
 
 ### process
