@@ -1,11 +1,11 @@
 # Solidity API
 
-## ZapMint
+## ZapMintBase
 
-### psm
+### restaker
 
 ```solidity
-contract IPegStabilityModule psm
+contract IL2DepositCollateralL0 restaker
 ```
 
 ### odos
@@ -59,13 +59,13 @@ error TokenTransferFailed()
 ### Zapped
 
 ```solidity
-event Zapped(address user, address token, uint256 collateralAmount, uint256 zaiAmount, uint256 newStakedAmount)
+event Zapped(address user, address token, uint256 collateralAmount, uint256 zaiAmount)
 ```
 
 ### constructor
 
 ```solidity
-constructor(address _psm, address _odos) public
+constructor(address _restaker, address _odos) public
 ```
 
 ### _sweep

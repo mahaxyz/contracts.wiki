@@ -76,6 +76,6 @@ _Initializes the contract with the required contracts_
 ### _sweep
 
 ```solidity
-function _sweep(contract IERC20Metadata token) internal
+function _sweep(contract IERC20 token) internal
 ```
 

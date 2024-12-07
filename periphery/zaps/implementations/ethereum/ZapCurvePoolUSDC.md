@@ -2,28 +2,33 @@
 
 ## ZapCurvePoolUSDC
 
+### usdc
+
+```solidity
+contract IERC20 usdc
+```
+
+### odos
+
+```solidity
+address odos
+```
+
 ### constructor
 
 ```solidity
-constructor(address _staking, address _psm) public
+constructor(address _staking, address _psm, address _usdc, address _odos) public
 ```
 
-### zapIntoLP
+### zapWithOdos
 
 ```solidity
-function zapIntoLP(uint256 collateralAmount, uint256 minLpAmount) external
+function zapWithOdos(contract IERC20 swapAsset, uint256 swapAmount, uint256 minLpAmount, bytes odosCallData) external payable
 ```
 
 Zaps collateral into ZAI LP tokens
 
 _This function is used when the user only has collateral tokens._
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| collateralAmount | uint256 | The amount of collateral to zap |
-| minLpAmount | uint256 | The minimum amount of LP tokens to stake |
 
 ### _addLiquidity
 
