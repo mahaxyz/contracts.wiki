@@ -102,21 +102,13 @@ uint256 rewardsDuration
 
 Duration of the reward distribution
 
-### rewardToken1
+### rewardTokens
 
 ```solidity
-contract IERC20 rewardToken1
+contract IERC20[] rewardTokens
 ```
 
-Gets the first reward token for which the rewards are distributed
-
-### rewardToken2
-
-```solidity
-contract IERC20 rewardToken2
-```
-
-Gets the second reward token for which the rewards are distributed
+The reward tokens for the staking contract
 
 ### weth
 
@@ -169,7 +161,7 @@ The address of the rewards distributor.
 ### __OmnichainStakingBase_init
 
 ```solidity
-function __OmnichainStakingBase_init(string name, string symbol, address _locker, address _weth, address _rewardToken1, address _rewardToken2, uint256 _rewardsDuration, address _distributor) internal
+function __OmnichainStakingBase_init(string name, string symbol, address _locker, address _weth, address[] _rewardTokens, uint256 _rewardsDuration, address _distributor) internal
 ```
 
 _Initializes the contract with the provided token lockers._
@@ -182,10 +174,31 @@ _Initializes the contract with the provided token lockers._
 | symbol | string |  |
 | _locker | address | The address of the token locker contract. |
 | _weth | address |  |
-| _rewardToken1 | address |  |
-| _rewardToken2 | address |  |
+| _rewardTokens | address[] |  |
 | _rewardsDuration | uint256 |  |
 | _distributor | address |  |
+
+### rewardToken1
+
+```solidity
+function rewardToken1() public view returns (contract IERC20)
+```
+
+Gets the first reward token for which the rewards are distributed
+
+### rewardToken2
+
+```solidity
+function rewardToken2() public view returns (contract IERC20)
+```
+
+Gets the second reward token for which the rewards are distributed
+
+### registerNewRewardToken
+
+```solidity
+function registerNewRewardToken(contract IERC20 token) external
+```
 
 ### totalVotes
 
@@ -428,6 +441,12 @@ Triggers a payment of the rewards earned for both tokens
 | ---- | ---- | ----------- |
 | who | address | The account for which the rewards are paid |
 
+### getRewardAll
+
+```solidity
+function getRewardAll(address who) public
+```
+
 ### getReward
 
 ```solidity
@@ -542,10 +561,10 @@ Called frequently to update the staking parameters associated to an address
 | token | contract IERC20 | The token for which the rewards are updated |
 | account | address | The account for which the rewards are updated |
 
-### _updateRewardDual
+### _updateRewardsAll
 
 ```solidity
-function _updateRewardDual(contract IERC20 token1, contract IERC20 token2, address account) internal
+function _updateRewardsAll(address account) internal
 ```
 
 Called frequently to update the staking parameters associated to an address
@@ -554,8 +573,6 @@ Called frequently to update the staking parameters associated to an address
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| token1 | contract IERC20 | The first token for which the rewards are updated |
-| token2 | contract IERC20 | The second token for which the rewards are updated |
 | account | address | The account for which the rewards are updated |
 
 ### _earned
@@ -574,6 +591,21 @@ _Takes into account the boosted balance and the boosted total supply_
 | ---- | ---- | ----------- |
 | token_ | contract IERC20 | The token for which the rewards are computed |
 | account_ | address | The account for which the rewards are computed |
+
+### _updateVotingPower
+
+```solidity
+function _updateVotingPower(address who, uint256 tokenId) internal
+```
+
+Computes the amount of voting power for a given amount of tokens
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| who | address | The account for which the voting power is computed |
+| tokenId | uint256 | The token ID for which the voting power is computed |
 
 ### _rewardPerToken
 

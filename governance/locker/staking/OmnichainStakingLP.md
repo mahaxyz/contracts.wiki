@@ -17,7 +17,7 @@ contract IAggregatorV3Interface oracleMAHA
 ### initialize
 
 ```solidity
-function initialize(address _locker, address _weth, address _maha, uint256 _rewardsDuration, address _lpOracle, address _aggreagator, address _owner, address _distributor) external
+function initialize(address _locker, address _weth, address[] _rewardTokens, uint256 _rewardsDuration, address _lpOracle, address _aggreagator, address _owner, address _distributor) external
 ```
 
 ### receive

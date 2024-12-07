@@ -28,6 +28,12 @@ contract IERC20 maha
 contract IMahaLocker locker
 ```
 
+### staker
+
+```solidity
+contract IOmnichainStaking staker
+```
+
 ### isTokenIdMigrated
 
 ```solidity
