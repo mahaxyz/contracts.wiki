@@ -14,21 +14,6 @@ address odos
 constructor(address _staking, address _bridge, address _router, address _odos) public
 ```
 
-### zapIntoLP
-
-```solidity
-function zapIntoLP(uint256 collateralAmount, uint256 minLpAmount) public
-```
-
-Wrapper function for directly zapping with USDC collateral
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| collateralAmount | uint256 | The amount of USDC to deposit into the LP |
-| minLpAmount | uint256 | The minimum LP tokens to receive after zapping |
-
 ### _zapIntoLP
 
 ```solidity
@@ -46,10 +31,10 @@ _Decides which zap function to use based on pool price stability_
 | collateralAmount | uint256 | The amount of USDC available for LP zapping |
 | minLpAmount | uint256 | The minimum LP tokens to receive after zapping |
 
-### zapIntoLPWithOdos
+### zapWithOdos
 
 ```solidity
-function zapIntoLPWithOdos(contract IERC20 swapAsset, uint256 swapAmount, uint256 minLpAmount, bytes odosCallData) external payable
+function zapWithOdos(contract IERC20 swapAsset, uint256 swapAmount, uint256 minLpAmount, bytes odosCallData) external payable
 ```
 
 Zaps collateral into ZAI LP tokens with any token by using Odos
@@ -73,11 +58,5 @@ function _zapDepegged(uint256 collateralAmount, uint256 minLpAmount) internal
 
 ```solidity
 function _zapNormal(uint256 collateralAmount, uint256 minLpAmount) internal
-```
-
-### zapOutOfLP
-
-```solidity
-function zapOutOfLP(uint256 amount, uint256 minCollateralAmount) external
 ```
 
