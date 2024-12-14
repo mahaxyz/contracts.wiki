@@ -46,6 +46,10 @@ struct PoolInfoResponse {
   uint256 withdrawalTimestamp;
   uint256 zaiTotalSupply;
   uint256 zaiUserBalance;
+  uint256 poolTotalSupply;
+  uint256 lpTotalSupply;
+  uint256 lpPriceE8;
+  uint256 userUsdBalanceStaked;
 }
 ```
 
