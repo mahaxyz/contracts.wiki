@@ -17,13 +17,13 @@ address odos
 ### constructor
 
 ```solidity
-constructor(address _staking, contract IERC20 _maha, address _psm, address _odos) public
+constructor(address _staking, address _psm, contract IERC20 _maha, address _odos) public
 ```
 
-### zapIntoLPWithOdos
+### zapWithOdos
 
 ```solidity
-function zapIntoLPWithOdos(contract IERC20 swapAsset, uint256 swapAmount, uint256 minLpAmount, bytes odosCallData) external payable
+function zapWithOdos(contract IERC20 swapAsset, uint256 swapAmount, uint256 minLpAmount, bytes odosCallData) external payable
 ```
 
 ### _addLiquidity
