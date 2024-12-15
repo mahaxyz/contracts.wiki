@@ -3,22 +3,10 @@
 ## sUSDeCollectorCron
 
 A contract that manages revenue distribution through USDC transfers, using Stargate for cross-chain messaging
-        and optionally performing swaps via the ODOS router.
+and optionally performing swaps via the ODOS router.
 
 _The contract is upgradeable and inherits `Ownable2StepUpgradeable`. It supports setting an ODOS router,
-     defining sZAI and USDC tokens, and has functions for swapping and cross-chain revenue distribution._
-
-### EXECUTOR_ROLE
-
-```solidity
-bytes32 EXECUTOR_ROLE
-```
-
-### ODOS
-
-```solidity
-address ODOS
-```
+defining sZAI and USDC tokens, and has functions for swapping and cross-chain revenue distribution._
 
 ### SZAI
 
@@ -44,6 +32,12 @@ contract IERC20 SUSDE
 contract IOFT OFT_ADAPTER
 ```
 
+### PSM
+
+```solidity
+contract IPegStabilityModule PSM
+```
+
 ### remoteDestination
 
 ```solidity
@@ -54,6 +48,12 @@ address remoteDestination
 
 ```solidity
 uint32 remoteEID
+```
+
+### remoteSlippage
+
+```solidity
+uint256 remoteSlippage
 ```
 
 ### treasury
@@ -89,7 +89,7 @@ event YieldDistributed(uint256 amount, uint256 zaiSupply)
 ### constructor
 
 ```solidity
-constructor(address _odos, address _sZAI, address _sUSDe, address _zaiAdapter) public
+constructor(address _psm, address _sZAI, address _zaiAdapter, address _treasury, address _mahaBuybacks, uint256 _remoteSlippage, address _remoteAddr, uint32 _dstEID) public
 ```
 
 ### receive
@@ -101,21 +101,13 @@ receive() external payable
 ### execute
 
 ```solidity
-function execute(bytes data) public payable
+function execute() public payable
 ```
-
-Executes a transaction on the ODOS router, distributing revenue to sZAI and MAHA stakers, and the treasury.
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| data | bytes | The transaction data to be executed on the ODOS router. |
 
 ### setDestinationAddresses
 
 ```solidity
-function setDestinationAddresses(address _treasury, address _mahaBuybacks) external
+function setDestinationAddresses(address _treasury, address _mahaBuybacks, uint256 _remoteSlippage) external
 ```
 
 Sets the destination addresses for cross-chain transfers.
