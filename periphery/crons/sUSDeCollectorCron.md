@@ -38,6 +38,24 @@ contract IERC20 ZAI
 contract IERC20 SUSDE
 ```
 
+### OFT_ADAPTER
+
+```solidity
+contract IOFT OFT_ADAPTER
+```
+
+### remoteDestination
+
+```solidity
+address remoteDestination
+```
+
+### remoteEID
+
+```solidity
+uint32 remoteEID
+```
+
 ### treasury
 
 ```solidity
@@ -48,12 +66,6 @@ address treasury
 
 ```solidity
 address mahaBuyback
-```
-
-### mahaStakers
-
-```solidity
-address mahaStakers
 ```
 
 ### RevenueDistributed
@@ -68,10 +80,22 @@ event RevenueDistributed(address receiver, uint256 amount)
 event RevenueCollected(uint256 amount)
 ```
 
+### YieldDistributed
+
+```solidity
+event YieldDistributed(uint256 amount, uint256 zaiSupply)
+```
+
 ### constructor
 
 ```solidity
-constructor(address _odos, address _sZAI, address _sUSDe) public
+constructor(address _odos, address _sZAI, address _sUSDe, address _zaiAdapter) public
+```
+
+### receive
+
+```solidity
+receive() external payable
 ```
 
 ### execute
@@ -91,10 +115,25 @@ Executes a transaction on the ODOS router, distributing revenue to sZAI and MAHA
 ### setDestinationAddresses
 
 ```solidity
-function setDestinationAddresses(address _treasury, address _mahaStakers, address _mahaBuybacks) external
+function setDestinationAddresses(address _treasury, address _mahaBuybacks) external
 ```
 
 Sets the destination addresses for cross-chain transfers.
+
+### setLayerZeroDestination
+
+```solidity
+function setLayerZeroDestination(address _remoteAddr, uint32 _dstEID) external
+```
+
+Sends the specified amount of ZAI to base via LayerZero.
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _remoteAddr | address | The destination address on the remote chain. |
+| _dstEID | uint32 | The destination EID on the remote chain. |
 
 ### refund
 
@@ -135,4 +174,40 @@ _The calculation uses basis points, where 10,000 bps = 100%.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | [0] | uint256 | The calculated percentage of `amount` based on `bps`. |
+
+### _bridgeToBase
+
+```solidity
+function _bridgeToBase(uint256 _amount) internal
+```
+
+Bridges the specified amount of ZAI to the remote chain.
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _amount | uint256 | The amount of ZAI to be bridged. |
+
+### _addressToBytes32
+
+```solidity
+function _addressToBytes32(address _addr) internal pure returns (bytes32)
+```
+
+Converts an address to a bytes32 format.
+
+_This is necessary for cross-chain transfers where addresses need to be converted to bytes32._
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| _addr | address | The address to convert. |
+
+#### Return Values
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| [0] | bytes32 | The converted bytes32 representation of the address. |
 
