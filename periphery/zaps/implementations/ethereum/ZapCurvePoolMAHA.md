@@ -17,7 +17,7 @@ address odos
 ### constructor
 
 ```solidity
-constructor(address _staking, address _psm, contract IERC20 _maha, address _odos) public
+constructor(address _staking, address _psm, address _maha, address _odos) public
 ```
 
 ### zapWithOdos
