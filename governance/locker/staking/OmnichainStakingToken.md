@@ -2,10 +2,10 @@
 
 ## ILockerWithUpdate
 
-### updateLockStartDate
+### updateLockDates
 
 ```solidity
-function updateLockStartDate(uint256 _id, uint256 _startDate) external
+function updateLockDates(uint256 _id, uint256 _startDate, uint256 _endDate) external
 ```
 
 ## OmnichainStakingToken
@@ -14,6 +14,12 @@ function updateLockStartDate(uint256 _id, uint256 _startDate) external
 
 ```solidity
 address migrator
+```
+
+### migratedLockId
+
+```solidity
+mapping(uint256 => bool) migratedLockId
 ```
 
 ### initialize
@@ -37,6 +43,12 @@ function setMigrator(address _migrator) external
 ### migrate
 
 ```solidity
-function migrate(uint256 _value, uint256 _startDate, uint256 _endDate, address _who) external
+function migrate(uint256 id, uint256 _value, uint256 _startDate, uint256 _endDate, address _who) external
+```
+
+### moveLockOwnership
+
+```solidity
+function moveLockOwnership(uint256 _id, address _to) external
 ```
 
